@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Emoji Face — Photo Booth</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <div id="count" class="countdown"></div>
+      <div id="flash" class="flash"></div>
+      <div class="pill btn" id="timer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24"><defs><mask id="letsIconsTimeProgressDuotoneLine0"><g fill="none" stroke-linecap="round" stroke-width="1.2"><path stroke="silver" stroke-opacity=".25" d="M12 4v2"/><path stroke="#fff" d="M12 12L6.059 6.066"/><path stroke="silver" stroke-opacity=".25" d="M20 12h-2m-6 6v2m-6-8H4"/><path stroke="#fff" d="M12 3.6a8.4 8.4 0 1 1-5.94 2.46"/></g></mask></defs><path fill="currentColor" d="M0 0h24v24H0z" mask="url(#letsIconsTimeProgressDuotoneLine0)"/></svg>
+        <span>3s</span>
+      </div>
+      <div class="chrome">
+        <button class="shutter btn" id="shutter" aria-label="Capture"></button>
+      </div>
+    </div>
+  </div>
+  
+  <canvas id="canvas" width="1280" height="800" style="display:none"></canvas>
+  
+  <dialog id="dialog">
+    <div class="dialog_header">
+      <strong>You look like</strong>
+    </div>
+    <div class="dialog_content">
+      <span id="emoji" class="emoji"></span>
+    </div>
+    <div class="dialog_footer">
+      <button id="close_dialog" type="button">close</button>
+    </div>
+  </dialog>
+</body>
+</html>

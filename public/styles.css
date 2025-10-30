@@ -1,0 +1,182 @@
+:root {
+  --bg: #f3f4f6;
+  --card: #111;
+  --chrome: #1c1c1e;
+  --accent: #ff3b30;
+  --radius: 22px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font: 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #111;
+}
+
+.wrap {
+  display: grid;
+  gap: 18px;
+  width: min(920px, 92vw)
+}
+
+.stage {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 16 / 10;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+.chrome {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 88px;
+  background: var(--chrome);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 0;
+}
+
+.btn {
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  color: #fff;
+}
+
+.shutter {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .25), inset 0 0 0 6px #fff;
+  position: relative;
+  outline: none;
+  transition: transform .05s ease;
+}
+
+.shutter:active {
+  transform: scale(.96) translateY(1px);
+}
+
+.pill {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #2a2a2c;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+}
+
+.pill svg {
+  width: 24px;
+}
+
+.pill span {
+  opacity: .8
+}
+
+.camera_controls {
+  align-items: center;
+  display: flex;
+  justify-content: end;
+  width: calc(50% + 34px);
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: clamp(64px, 12vw, 140px);
+  color: #fff;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+.countdown.show {
+  opacity: 1;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash.on {
+  animation: flash .26s ease forwards;
+}
+
+@keyframes flash {
+  from {
+    opacity: 1
+  }
+  to {
+    opacity: 0
+  }
+}
+
+#dialog {
+  border-radius: 1rem;
+  text-align: center;
+  width: 20rem;
+}
+
+#dialog .dialog_header {
+  font-size: 2rem;
+}
+
+#dialog .dialog_content {
+  padding: 1.5rem 0;
+}
+
+#dialog .dialog_footer button {
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 5px 30px;
+  border: 1px solid #ccc;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .2));
+}
+
+.emoji {
+  font-size: clamp(56px, 12vw, 120px);
+  line-height: 1;
+  text-align: center;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .2));
+}
+
